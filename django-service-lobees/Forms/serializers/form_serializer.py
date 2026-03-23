@@ -1,7 +1,7 @@
 from rest_framework import serializers
-from Forms.models import LeadResponse
+from Forms.models import AutomationTask
 
-class LeadResponseSerializer(serializers.ModelSerializer):
+class AutomationTaskSerializer(serializers.ModelSerializer):
     class Meta:
-        model = LeadResponse
-        fields = ['id', 'lead_id', 'form_step', 'response', 'received_at']
+        model = AutomationTask
+        fields = '__all__'

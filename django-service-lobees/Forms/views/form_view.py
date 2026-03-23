@@ -1,55 +1,71 @@
 import os
-import requests
+import requests, json
 from django.shortcuts import render
 from django.http import JsonResponse, HttpResponse
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
-from Forms.models import LeadResponse
-from Forms.serializers import LeadResponseSerializer
+from Forms.models import AutomationTask
+from Forms.serializers import AutomationTaskSerializer
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.decorators import method_decorator
 
 N8N_WEBHOOK_NOTIFY = os.getenv('N8N_WEBHOOK_NOTIFY')  # set in .env
 
-# Simple HTML form for testing (GET)
-def form_step1_view(request, lead_id):
-    # In production use templates; here quick HTML for testing
+
+@csrf_exempt #-> permite que las peticiones POST externas accedan al endpoint sin necesitar el token CSRF.
+def save_task(request):
+    if request.method != 'POST':
+        return JsonResponse({'status': 'error', 'message': 'Hazlo por POST'}, status=405)
+    data = json.loads(request.body)
+
+    lead = data.get('lead', {})
+
+    AutomationTask.objects.update_or_create(
+        task_id=data['taskid'],
+        defaults={
+            'title': data['title'],
+            'description': data['description'],
+            'startdate': data.get('startdate'),
+            'starttime': data.get('starttime'),
+            'status': data.get('status'),
+            'executionstatus': data.get('executionstatus'),
+            'lead_email': lead.get('email'),
+            'lead_name': lead.get('name'),
+            'lead_phone': lead.get('phone'),
+            'lead_company': lead.get('company'),
+            'payload': data.get('payload'),
+            'created_at': data.get('createdAt')
+        }
+    )
+    return JsonResponse({'status': 'ok', 'taskid': data['taskid']})
+
+
+def form(request, task_id):
     html = f"""
     <html><body>
-      <h1>Form 1 for lead {lead_id}</h1>
-      <form method="post" action="/form/step1/submit">
-        <input type="hidden" name="lead_id" value="{lead_id}" />
-        <button type="submit">Send</button>
+      <h1>Form</h1>
+      <form method="post" action="/api/form">
+        <!--<label>{{ request.GET.title }}</label>
+        <input type="hidden" name="taskid" value="{{ request.GET.taskid }}">-->
+        <input type="text" name="respuesta_usuario" placeholder="Escribe aquí...">
+        <button type="submit">Enviar Formulario</button>
       </form>
     </body></html>
     """
+    task = AutomationTask.objects.get(task_id=task_id)
+
+    if request.method == 'POST':
+        # 1. Guardamos la respuesta en SQLite
+        task.response_content = request.POST.get('respuesta')
+        task.is_completed = True
+        task.save()
+
+        # 2. AVISAMOS A n8n para que siga con la siguiente tarea
+        if task.n8n_url:
+            requests.post(task.n8n_url, json={'status': 'completed'})
+
+        return HttpResponse("¡Gracias! Formulario enviado.")
+
+    # Si es GET, pintamos el formulario
     return HttpResponse(html)
-
-
-class FormStep1Submit(APIView):
-    def post(self, request, *args, **kwargs):
-        data = request.data if request.data else request.POST.dict()
-        lead_id = data.get('lead_id') or data.get('leadId')
-        if not lead_id:
-            return Response({'error': 'lead_id required'}, status=status.HTTP_400_BAD_REQUEST)
-
-        payload = {
-            "lead_id": lead_id,
-            "form_step": 1,
-            "response": {k:v for k,v in data.items() if k != 'lead_id'}
-        }
-
-        lr = LeadResponse.objects.create(lead_id=lead_id, form_step=1, response=payload['response'])
-        serializer = LeadResponseSerializer(lr)
-
-        # Notify n8n
-        if N8N_WEBHOOK_NOTIFY:
-            try:
-                # backend notifica n8n con JSON
-                requests.post(N8N_WEBHOOK_NOTIFY, json=serializer.data, timeout=5)
-            except Exception as e:
-                # Log/handle
-                print("Error notifying n8n:", e)
-
-        return Response(serializer.data, status=status.HTTP_201_CREATED)

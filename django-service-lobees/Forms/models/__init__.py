@@ -1,1 +1,1 @@
-from .form_model import LeadResponse
+from .form_model import AutomationTask

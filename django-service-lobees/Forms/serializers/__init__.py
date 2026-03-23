@@ -1,1 +1,1 @@
-from .form_serializer import LeadResponseSerializer
+from .form_serializer import AutomationTaskSerializer
