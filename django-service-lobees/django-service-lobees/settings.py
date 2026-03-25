@@ -90,6 +90,9 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
+        'OPTIONS': {
+            'timeout': 10,  #segundos
+        },
     }
 }
 
@@ -134,14 +137,19 @@ STATIC_ROOT = ASSETS_DIR / 'collected_static'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = ASSETS_DIR / 'media'
 
-"""#DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+"""
+#DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+#AUTH_USER_MODEL = 'Users.User'
+
 #cors authorization
 #CORS_ALLOW_ALL_ORIGINS -> bloquear/admitir peticiones AJAX desde el navegador
+"""
 CORS_ALLOW_ORIGINS = [
     #"https://example.com",
     #"http://127.0.0.1:9000",
     #"http://localhost:8080",
+    "https://eightpenny-erika-unprideful.ngrok-free.dev",
 ]
-
-#DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-#AUTH_USER_MODEL = 'Users.User'"""
+CSRF_TRUSTED_ORIGINS = [
+    "https://eightpenny-erika-unprideful.ngrok-free.dev",
+]

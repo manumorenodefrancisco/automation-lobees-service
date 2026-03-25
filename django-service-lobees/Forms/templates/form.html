@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Formulario de Seguimiento</title>
+</head>
+<body style="font-family:sans-serif; padding:20px;">
+    <h1>Formulario de Seguimiento</h1>
+    <form method="post">
+        {% csrf_token %}
+        <p>¡Hola <strong>{{ task.leadtitle }}</strong>!</p>
+        <p><strong>Tarea:</strong> {{ task.title }}</p>
+        <p><em>{{ task.description }}</em></p>
+        <hr>
+        <input type="hidden" name="taskid" value="{{ task.task_id }}">
+        <label>Tu respuesta:</label><br><br>
+        <textarea name="respuesta_usuario" rows="4" style="width:100%" placeholder="Escribe aquí..."></textarea><br><br>
+        <button type="submit" style="padding:10px 20px; background:blue; color:white; border:none; cursor:pointer;">
+            Enviar Formulario
+        </button>
+    </form>
+</body>
+</html>
