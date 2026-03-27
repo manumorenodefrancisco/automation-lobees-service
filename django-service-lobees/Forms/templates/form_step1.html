@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Step 1 - First Contact Form</title>
+</head>
+<body style="font-family:sans-serif; padding:20px;">
+    <h1>Step 1 - First Contact Form</h1>
+    <form method="post">
+        {% csrf_token %}
+        <p>¡Hola <strong>{{ task.leadtitle }}</strong>!</p>
+        <p><strong>Tarea:</strong> {{ task.title }}</p>
+        <p><em>{{ task.description }}</em></p>
+        <hr>
+        <input type="hidden" name="taskid" value="{{ task.task_id }}">
+        
+        <!-- fields -->
+        <label>Are you still interested in the meeting?</label><br>
+        <div style="margin: 10px 0;">
+            <label><input type="radio" name="interested" value="true" required> Yes</label>
+            <label><input type="radio" name="interested" value="false"> No</label>
+        </div><br>
+        
+        <label>Would you like to reschedule?</label><br>
+        <div style="margin: 10px 0;">
+            <label><input type="radio" name="reschedule" value="true" required> Yes</label>
+            <label><input type="radio" name="reschedule" value="false"> No</label>
+        </div><br>
+        
+        <label>Preferred date:</label><br>
+        <input type="date" name="preferred_date" style="padding:8px; width:200px;"><br><br>
+        
+        <button type="submit" style="padding:10px 20px; background:blue; color:white; border:none; cursor:pointer;">
+            Submit Form 1
+        </button>
+    </form>
+</body>
+</html>

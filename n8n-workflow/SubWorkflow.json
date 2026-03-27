@@ -1,0 +1,522 @@
+{
+  "name": "SubWorkflow",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        304,
+        352
+      ],
+      "id": "cdd614c8-1108-41c3-b1e4-af06deb56130",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "resume": "webhook",
+        "httpMethod": "POST",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1024,
+        352
+      ],
+      "id": "6506800a-1e67-4acb-88bc-17561d495bfb",
+      "name": "Wait1",
+      "webhookId": "23a966f8-246b-415c-8c5a-1e083b950aae"
+    },
+    {
+      "parameters": {
+        "resume": "webhook",
+        "httpMethod": "POST",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1296,
+        576
+      ],
+      "id": "72d55be0-d9d2-4d92-bfe2-6e47f19a9ae4",
+      "name": "Wait2",
+      "webhookId": "23a966f8-246b-415c-8c5a-1e083b950aae"
+    },
+    {
+      "parameters": {
+        "resume": "webhook",
+        "httpMethod": "POST",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1360,
+        800
+      ],
+      "id": "8c20035f-d2a1-43da-8442-8bcc2f31f6cb",
+      "name": "Wait3",
+      "webhookId": "23a966f8-246b-415c-8c5a-1e083b950aae"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.lobees.com/api/project/addtasklog?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbnVlbG1mMTUxMkBnbWFpbC5jb20iLCJ1c2VyaWQiOiI2OWI3ZTc3ZTIzNDNlYjhiNjg0Yjg3YWQiLCJlY29zeXN0ZW1pZCI6IjY0YjRlOTczNDAyZTk4M2RjYzRjYjBjNSIsImVjb3N5c3RlbXNsdWciOiJMT0JFRVMiLCJyb2xlc2x1ZyI6IlVTRVIiLCJpYXQiOjE3NzM2NjAwNzJ9.9XOdIW_a6L_bIMnxh0f1N04RnoPfcXsmQrM61zapOxM",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"hours\":0,\n  \"startdate\": \"{{ $now.format('YYYY-MM-DD') }}\",\n  \"projecttask\": \"{{ $('POST save-task').item.json.previoustaskid }}\",\n  \"description\": \"COMPLETADO ({{ $now.format('HH:mm') }}), el lead '{{ $json.data.leadtitle}}' respondió: Interested: {{ $('Wait1').item.json.body.response.response.interested ? 'Yes' : 'No' }}, Reschedule: {{ $('Wait1').item.json.body.response.response.reschedule ? 'Yes' : 'No' }}, Preferred_date: {{ $('Wait1').item.json.body.response.response.preferred_date }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        752,
+        576
+      ],
+      "id": "790a9bf3-5a74-4e38-9f44-42f10ca98b2a",
+      "name": "addtasklog respuestaalpadre"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.lobees.com/api/project/addtasklog?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbnVlbG1mMTUxMkBnbWFpbC5jb20iLCJ1c2VyaWQiOiI2OWI3ZTc3ZTIzNDNlYjhiNjg0Yjg3YWQiLCJlY29zeXN0ZW1pZCI6IjY0YjRlOTczNDAyZTk4M2RjYzRjYjBjNSIsImVjb3N5c3RlbXNsdWciOiJMT0JFRVMiLCJyb2xlc2x1ZyI6IlVTRVIiLCJpYXQiOjE3NzM2NjAwNzJ9.9XOdIW_a6L_bIMnxh0f1N04RnoPfcXsmQrM61zapOxM",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"hours\":0,\n  \"startdate\": \"{{ $now.format('YYYY-MM-DD') }}\",\n  \"projecttask\": \"{{ $('POST save-task').item.json.taskid }}\",\n  \"description\": \"COMPLETADO ({{ $now.format('HH:mm') }}), {{ $('addtasklog envio form1 subtarea').item.json.data.leadtitle}} respondió: Interested: {{ $json.body.response.response.interested ? 'Yes' : 'No' }}, Reschedule: {{ $json.body.response.response.reschedule ? 'Yes' : 'No' }}, Preferred_date: {{ $json.body.response.response.preferred_date }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1200,
+        352
+      ],
+      "id": "f1247eac-e119-4d2a-8e57-da7897088e42",
+      "name": "addtasklog respuestasubtarea"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.lobees.com/api/project/addtasklog?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbnVlbG1mMTUxMkBnbWFpbC5jb20iLCJ1c2VyaWQiOiI2OWI3ZTc3ZTIzNDNlYjhiNjg0Yjg3YWQiLCJlY29zeXN0ZW1pZCI6IjY0YjRlOTczNDAyZTk4M2RjYzRjYjBjNSIsImVjb3N5c3RlbXNsdWciOiJMT0JFRVMiLCJyb2xlc2x1ZyI6IlVTRVIiLCJpYXQiOjE3NzM2NjAwNzJ9.9XOdIW_a6L_bIMnxh0f1N04RnoPfcXsmQrM61zapOxM",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"hours\":0,\n  \"startdate\": \"{{ $now.format('YYYY-MM-DD') }}\",\n  \"projecttask\": \"{{ $('POST save-task').item.json.taskid }}\",\n  \"description\": \"COMPLETADO ({{ $now.format('HH:mm') }}), {{ $('addtasklog envio form1 subtarea').item.json.data.leadtitle}} respondió: Final_confirmation: {{ $json.body.response.response.final_confirmation }}, Preferred_channel: {{ $json.body.response.response.preferred_channel }}, Additional_notes: {{ $json.body.response.response.additional_notes }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1552,
+        800
+      ],
+      "id": "ab9c55ac-c28e-4f36-8b08-17947353e2be",
+      "name": "addtasklog respuestasubtarea3"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.lobees.com/api/project/addtasklog?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbnVlbG1mMTUxMkBnbWFpbC5jb20iLCJ1c2VyaWQiOiI2OWI3ZTc3ZTIzNDNlYjhiNjg0Yjg3YWQiLCJlY29zeXN0ZW1pZCI6IjY0YjRlOTczNDAyZTk4M2RjYzRjYjBjNSIsImVjb3N5c3RlbXNsdWciOiJMT0JFRVMiLCJyb2xlc2x1ZyI6IlVTRVIiLCJpYXQiOjE3NzM2NjAwNzJ9.9XOdIW_a6L_bIMnxh0f1N04RnoPfcXsmQrM61zapOxM",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"hours\":0,\n  \"startdate\": \"{{ $now.format('YYYY-MM-DD') }}\",\n  \"projecttask\": \"{{ $('POST save-task').item.json.taskid }}\",\n  \"description\": \"COMPLETADO ({{ $now.format('HH:mm') }}), {{ $('addtasklog envio form1 subtarea').item.json.data.leadtitle}} respondió: Proposed_time_works: {{ $json.body.response.response.proposed_time_works ? 'Yes' : 'No' }}, Preferred_time: {{ $json.body.response.response.preferred_time }}, Comments: {{ $json.body.response.response.comments }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1456,
+        576
+      ],
+      "id": "70d3f392-983c-439e-8938-106685b19e69",
+      "name": "addtasklog respuestasubtarea2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.lobees.com/api/project/addtasklog?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbnVlbG1mMTUxMkBnbWFpbC5jb20iLCJ1c2VyaWQiOiI2OWI3ZTc3ZTIzNDNlYjhiNjg0Yjg3YWQiLCJlY29zeXN0ZW1pZCI6IjY0YjRlOTczNDAyZTk4M2RjYzRjYjBjNSIsImVjb3N5c3RlbXNsdWciOiJMT0JFRVMiLCJyb2xlc2x1ZyI6IlVTRVIiLCJpYXQiOjE3NzM2NjAwNzJ9.9XOdIW_a6L_bIMnxh0f1N04RnoPfcXsmQrM61zapOxM",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"hours\":0,\n  \"startdate\": \"{{ $now.format('YYYY-MM-DD') }}\",\n  \"projecttask\": \"{{ $('POST save-task').item.json.previoustaskid }}\",\n  \"description\": \"COMPLETADO ({{ $now.format('HH:mm') }}), el lead '{{ $json.data.leadtitle}}' respondió: Proposed_time_works: {{ $('Wait2').item.json.body.response.response.proposed_time_works ? 'Yes' : 'No' }}, Preferred_time: {{ $('Wait2').item.json.body.response.response.preferred_time }}, Comments: {{ $('Wait2').item.json.body.response.response.comments }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        832,
+        800
+      ],
+      "id": "e8f53901-2bd4-40b1-af1d-8ba4249a9ada",
+      "name": "addtasklog respuestaalpadre2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.lobees.com/api/project/addtasklog?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbnVlbG1mMTUxMkBnbWFpbC5jb20iLCJ1c2VyaWQiOiI2OWI3ZTc3ZTIzNDNlYjhiNjg0Yjg3YWQiLCJlY29zeXN0ZW1pZCI6IjY0YjRlOTczNDAyZTk4M2RjYzRjYjBjNSIsImVjb3N5c3RlbXNsdWciOiJMT0JFRVMiLCJyb2xlc2x1ZyI6IlVTRVIiLCJpYXQiOjE3NzM2NjAwNzJ9.9XOdIW_a6L_bIMnxh0f1N04RnoPfcXsmQrM61zapOxM",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"hours\":0,\n  \"startdate\": \"{{ $now.format('YYYY-MM-DD') }}\",\n  \"projecttask\": \"{{ $('POST save-task').item.json.previoustaskid }}\",\n  \"description\": \"COMPLETADO ({{ $now.format('HH:mm') }}), el lead '{{ $json.data.leadtitle}}' respondió: Final_confirmation: {{ $('Wait3').item.json.body.response.response.final_confirmation }}, Preferred_channel: {{ $('Wait3').item.json.body.response.response.preferred_channel }}, Additional_notes: {{ $('Wait3').item.json.body.response.response.additional_notes }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1040,
+        1040
+      ],
+      "id": "afb72191-e489-4690-a449-c09e83712fbd",
+      "name": "addtasklog respuestaalpadre3"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.lobees.com/api/project/addtasklog?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbnVlbG1mMTUxMkBnbWFpbC5jb20iLCJ1c2VyaWQiOiI2OWI3ZTc3ZTIzNDNlYjhiNjg0Yjg3YWQiLCJlY29zeXN0ZW1pZCI6IjY0YjRlOTczNDAyZTk4M2RjYzRjYjBjNSIsImVjb3N5c3RlbXNsdWciOiJMT0JFRVMiLCJyb2xlc2x1ZyI6IlVTRVIiLCJpYXQiOjE3NzM2NjAwNzJ9.9XOdIW_a6L_bIMnxh0f1N04RnoPfcXsmQrM61zapOxM",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"hours\":0,\n  \"startdate\": \"{{ $now.format('YYYY-MM-DD') }}\",\n  \"projecttask\": \"{{ $('POST save-task').item.json.previoustaskid }}\",\n  \"description\": \"Formulario 3 enviado a {{ $json.data.leadtitle }} con email:{{ $json.data.leademail }} a las {{ $now.format('HH:mm') }}. Rellenar aquí: <br><a href='https://eightpenny-erika-unprideful.ngrok-free.dev/api/form/step3/{{ $json.data._id }}/'>CLICK AQUÍ</a>\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1200,
+        800
+      ],
+      "id": "2157d8d7-e55d-4788-bf8f-33aa4afae911",
+      "name": "addtasklog envio form3 tareapadre"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.lobees.com/api/project/addtasklog?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbnVlbG1mMTUxMkBnbWFpbC5jb20iLCJ1c2VyaWQiOiI2OWI3ZTc3ZTIzNDNlYjhiNjg0Yjg3YWQiLCJlY29zeXN0ZW1pZCI6IjY0YjRlOTczNDAyZTk4M2RjYzRjYjBjNSIsImVjb3N5c3RlbXNsdWciOiJMT0JFRVMiLCJyb2xlc2x1ZyI6IlVTRVIiLCJpYXQiOjE3NzM2NjAwNzJ9.9XOdIW_a6L_bIMnxh0f1N04RnoPfcXsmQrM61zapOxM",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"hours\":0,\n  \"startdate\": \"{{ $now.format('YYYY-MM-DD') }}\",\n  \"projecttask\": \"{{ $('POST save-task').item.json.taskid }}\",\n  \"description\": \"Formulario 3 ({{ $now.format('HH:mm') }}): <a href='https://eightpenny-erika-unprideful.ngrok-free.dev/api/form/step3/{{ $('POST save-task').item.json.taskid }}/'>CLICK AQUÍ</a>\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1024,
+        800
+      ],
+      "id": "7693a35d-b958-4829-a6c2-a6b46aadc19f",
+      "name": "addtasklog envio form3 subtarea"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.lobees.com/api/project/addtasklog?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbnVlbG1mMTUxMkBnbWFpbC5jb20iLCJ1c2VyaWQiOiI2OWI3ZTc3ZTIzNDNlYjhiNjg0Yjg3YWQiLCJlY29zeXN0ZW1pZCI6IjY0YjRlOTczNDAyZTk4M2RjYzRjYjBjNSIsImVjb3N5c3RlbXNsdWciOiJMT0JFRVMiLCJyb2xlc2x1ZyI6IlVTRVIiLCJpYXQiOjE3NzM2NjAwNzJ9.9XOdIW_a6L_bIMnxh0f1N04RnoPfcXsmQrM61zapOxM",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"hours\":0,\n  \"startdate\": \"{{ $now.format('YYYY-MM-DD') }}\",\n  \"projecttask\": \"{{ $('POST save-task').item.json.previoustaskid }}\",\n  \"description\": \"Formulario 2 enviado a {{ $json.data.leadtitle }} con email:{{ $json.data.leademail }} a las {{ $now.format('HH:mm') }}. Rellenar aquí: <br><a href='https://eightpenny-erika-unprideful.ngrok-free.dev/api/form/step2/{{ $json.data._id }}/'>CLICK AQUÍ</a>\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1120,
+        576
+      ],
+      "id": "3fc0565e-56db-4911-8e1c-e83a6c573636",
+      "name": "addtasklog envio form2 tareapadre"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.lobees.com/api/project/addtasklog?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbnVlbG1mMTUxMkBnbWFpbC5jb20iLCJ1c2VyaWQiOiI2OWI3ZTc3ZTIzNDNlYjhiNjg0Yjg3YWQiLCJlY29zeXN0ZW1pZCI6IjY0YjRlOTczNDAyZTk4M2RjYzRjYjBjNSIsImVjb3N5c3RlbXNsdWciOiJMT0JFRVMiLCJyb2xlc2x1ZyI6IlVTRVIiLCJpYXQiOjE3NzM2NjAwNzJ9.9XOdIW_a6L_bIMnxh0f1N04RnoPfcXsmQrM61zapOxM",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"hours\":0,\n  \"startdate\": \"{{ $now.format('YYYY-MM-DD') }}\",\n  \"projecttask\": \"{{ $('POST save-task').item.json.taskid }}\",\n  \"description\": \"Formulario 2 ({{ $now.format('HH:mm') }}): <a href='https://eightpenny-erika-unprideful.ngrok-free.dev/api/form/step2/{{ $('POST save-task').item.json.taskid }}/'>CLICK AQUÍ</a>\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        928,
+        576
+      ],
+      "id": "e0aa68a7-bd2e-47b7-8053-8a627ac2bd20",
+      "name": "addtasklog envio form2 subtarea1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.lobees.com/api/project/addtasklog?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbnVlbG1mMTUxMkBnbWFpbC5jb20iLCJ1c2VyaWQiOiI2OWI3ZTc3ZTIzNDNlYjhiNjg0Yjg3YWQiLCJlY29zeXN0ZW1pZCI6IjY0YjRlOTczNDAyZTk4M2RjYzRjYjBjNSIsImVjb3N5c3RlbXNsdWciOiJMT0JFRVMiLCJyb2xlc2x1ZyI6IlVTRVIiLCJpYXQiOjE3NzM2NjAwNzJ9.9XOdIW_a6L_bIMnxh0f1N04RnoPfcXsmQrM61zapOxM",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"hours\":0,\n  \"startdate\": \"{{ $now.format('YYYY-MM-DD') }}\",\n  \"projecttask\": \"{{ $json.taskid }}\",\n  \"description\": \"Formulario 1 ({{ $now.format('HH:mm') }}): <a href='https://eightpenny-erika-unprideful.ngrok-free.dev/api/form/step1/{{ $json.taskid }}/'>CLICK AQUÍ</a>\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        688,
+        352
+      ],
+      "id": "0668ad7a-8bcb-4df1-aa8f-3c55056033d7",
+      "name": "addtasklog envio form1 subtarea"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://eightpenny-erika-unprideful.ngrok-free.dev/api/save-task/",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"taskid\": \"{{ $json.data._id }}\",\n  \"title\": \"{{ $json.data.title }}\",\n  \"description\": \"{{ $json.data.description }}\",\n  \"startdate\": \"{{ $json.data.startdate }}\",\n  \"starttime\": {{ $json.data.starttime ? '\"' + $json.data.starttime + '\"' : \"null\" }},\n  \"status\": \"{{ $json.status }}\",\n  \"submitstatus\": \"{{ $json.data.submitstatus }}\",\n  \"leadtitle\": \"{{ $json.data.automation.payload_template.name }}\",\n  \"leademail\": \"{{ $json.data.automation.payload_template.email }}\",\n  \"leadphone\": \"{{ $json.data.automation.payload_template.name }}\",\n  \"leadid\": \"{{ $json.data.leadid._id }}\",\n  \"previoustaskid\": \"{{ $json.data.previoustask._id }}\",\n  \"createdAt\": \"{{ $json.data.createdAt }}\",\n  \"n8n_url\": \"{{ $execution.resumeUrl }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        496,
+        352
+      ],
+      "id": "89c64804-06a1-4132-81e9-513912c71436",
+      "name": "POST save-task"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.lobees.com/api/project/addtasklog?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbnVlbG1mMTUxMkBnbWFpbC5jb20iLCJ1c2VyaWQiOiI2OWI3ZTc3ZTIzNDNlYjhiNjg0Yjg3YWQiLCJlY29zeXN0ZW1pZCI6IjY0YjRlOTczNDAyZTk4M2RjYzRjYjBjNSIsImVjb3N5c3RlbXNsdWciOiJMT0JFRVMiLCJyb2xlc2x1ZyI6IlVTRVIiLCJpYXQiOjE3NzM2NjAwNzJ9.9XOdIW_a6L_bIMnxh0f1N04RnoPfcXsmQrM61zapOxM",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"hours\":0,\n  \"startdate\": \"{{ $now.format('YYYY-MM-DD') }}\",\n  \"projecttask\": \"{{ $('POST save-task').item.json.previoustaskid }}\",\n  \"description\": \"Formulario 1 enviado a {{ $json.data.leadtitle }} con email:{{ $json.data.leademail }} a las {{ $now.format('HH:mm') }}. Rellenar aquí: <br><a href='https://eightpenny-erika-unprideful.ngrok-free.dev/api/form/step1/{{ $json.data._id }}/'>CLICK AQUÍ</a>\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        864,
+        352
+      ],
+      "id": "af3ceb25-a5e1-48af-977b-1e1ab95bc1c3",
+      "name": "addtasklog envio form1 a tareapadre"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "https://api.lobees.com/api/project/updatetask/:id?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbnVlbG1mMTUxMkBnbWFpbC5jb20iLCJ1c2VyaWQiOiI2OWI3ZTc3ZTIzNDNlYjhiNjg0Yjg3YWQiLCJlY29zeXN0ZW1pZCI6IjY0YjRlOTczNDAyZTk4M2RjYzRjYjBjNSIsImVjb3N5c3RlbXNsdWciOiJMT0JFRVMiLCJyb2xlc2x1ZyI6IlVTRVIiLCJpYXQiOjE3NzM2NjAwNzJ9.9XOdIW_a6L_bIMnxh0f1N04RnoPfcXsmQrM61zapOxM",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"dashboard_data\": {\n    \"processed_leads\": 10,\n    \"form1_completed\": 8,\n    \"form2_completed\": 6,\n    \"form3_completed\": 4,\n    \"confirmed\": 3,\n    \"pending_leads\": 2\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1232,
+        1072
+      ],
+      "id": "30adb0b3-ae26-4ef1-9992-f18ae1cc8248",
+      "name": "updatetask (metricas dashboard)",
+      "disabled": true
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "POST save-task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "addtasklog respuestasubtarea",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait2": {
+      "main": [
+        [
+          {
+            "node": "addtasklog respuestasubtarea2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait3": {
+      "main": [
+        [
+          {
+            "node": "addtasklog respuestasubtarea3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "addtasklog respuestaalpadre": {
+      "main": [
+        [
+          {
+            "node": "addtasklog envio form2 subtarea1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "addtasklog respuestasubtarea": {
+      "main": [
+        [
+          {
+            "node": "addtasklog respuestaalpadre",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "addtasklog respuestasubtarea2": {
+      "main": [
+        [
+          {
+            "node": "addtasklog respuestaalpadre2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "addtasklog respuestaalpadre2": {
+      "main": [
+        [
+          {
+            "node": "addtasklog envio form3 subtarea",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "addtasklog envio form3 tareapadre": {
+      "main": [
+        [
+          {
+            "node": "Wait3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "addtasklog envio form3 subtarea": {
+      "main": [
+        [
+          {
+            "node": "addtasklog envio form3 tareapadre",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "addtasklog envio form2 tareapadre": {
+      "main": [
+        [
+          {
+            "node": "Wait2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "addtasklog envio form2 subtarea1": {
+      "main": [
+        [
+          {
+            "node": "addtasklog envio form2 tareapadre",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "addtasklog envio form1 subtarea": {
+      "main": [
+        [
+          {
+            "node": "addtasklog envio form1 a tareapadre",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST save-task": {
+      "main": [
+        [
+          {
+            "node": "addtasklog envio form1 subtarea",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "addtasklog envio form1 a tareapadre": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "addtasklog respuestasubtarea3": {
+      "main": [
+        [
+          {
+            "node": "addtasklog respuestaalpadre3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "addtasklog respuestaalpadre3": {
+      "main": [
+        []
+      ]
+    },
+    "updatetask (metricas dashboard)": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false,
+    "timezone": "Europe/Madrid"
+  },
+  "versionId": "f9dd51a4-00c1-4c4e-97a7-c01d3669e8c8",
+  "meta": {
+    "instanceId": "352b635f0d6542c92da0ed143a2ae39acf829f0a0ebb9cc952e6158e4813a99f"
+  },
+  "id": "bSrtO2ZOFZiR4DhB",
+  "tags": []
+}

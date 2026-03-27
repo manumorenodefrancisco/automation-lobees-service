@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Step 3 - Final Confirmation Form</title>
+</head>
+<body style="font-family:sans-serif; padding:20px;">
+    <h1>Step 3 - Final Confirmation Form</h1>
+    <form method="post">
+        {% csrf_token %}
+        <p>¡Hola <strong>{{ task.leadtitle }}</strong>!</p>
+        <p><strong>Tarea:</strong> {{ task.title }}</p>
+        <p><em>{{ task.description }}</em></p>
+        <hr>
+        <input type="hidden" name="taskid" value="{{ task.task_id }}">
+        
+        <!-- fields -->
+        <label>Final confirmation:</label><br>
+        <div style="margin: 10px 0;">
+            <label><input type="radio" name="final_confirmation" value="Confirm" required> Confirm</label>
+            <label><input type="radio" name="final_confirmation" value="Cancel"> Cancel</label>
+        </div><br>
+        
+        <label>Preferred communication channel:</label><br>
+        <div style="margin: 10px 0;">
+            <label><input type="radio" name="preferred_channel" value="Email" required> Email</label>
+            <label><input type="radio" name="preferred_channel" value="WhatsApp"> WhatsApp</label>
+            <label><input type="radio" name="preferred_channel" value="Phone"> Phone</label>
+        </div><br>
+        
+        <label>Additional notes:</label><br>
+        <textarea name="additional_notes" rows="4" style="width:100%" placeholder="Any additional notes..."></textarea><br><br>
+        
+        <button type="submit" style="padding:10px 20px; background:green; color:white; border:none; cursor:pointer;">
+            Submit Final Form
+        </button>
+    </form>
+</body>
+</html>

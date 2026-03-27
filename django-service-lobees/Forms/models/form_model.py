@@ -14,6 +14,7 @@ class AutomationTask(models.Model):
     leademail = models.EmailField(null=True)
     leadphone = models.CharField(max_length=20, null=True)
     leadid = models.CharField(max_length=100, null=True)
+    parenttaskid = models.CharField(max_length=100, null=True)
     n8n_url = models.URLField(max_length=500, blank=True, null=True)
     created_at = models.DateTimeField(null=True)
     response_content = models.TextField(blank=True, null=True)

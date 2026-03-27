@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Step 2 - Confirmation Form</title>
+</head>
+<body style="font-family:sans-serif; padding:20px;">
+    <h1>Step 2 - Confirmation Form</h1>
+    <form method="post">
+        {% csrf_token %}
+        <p>¡Hola <strong>{{ task.leadtitle }}</strong>!</p>
+        <p><strong>Tarea:</strong> {{ task.title }}</p>
+        <p><em>{{ task.description }}</em></p>
+        <hr>
+        <input type="hidden" name="taskid" value="{{ task.task_id }}">
+        
+        <!-- fields -->
+        <label>Does this proposed time work for you?</label><br>
+        <div style="margin: 10px 0;">
+            <label><input type="radio" name="proposed_time_works" value="true" required> Yes</label>
+            <label><input type="radio" name="proposed_time_works" value="false"> No</label>
+        </div><br>
+        
+        <label>Preferred time:</label><br>
+        <div style="margin: 10px 0;">
+            <label><input type="radio" name="preferred_time" value="Morning" required> Morning</label>
+            <label><input type="radio" name="preferred_time" value="Afternoon"> Afternoon</label>
+        </div><br>
+        
+        <label>Comments:</label><br>
+        <textarea name="comments" rows="4" style="width:100%" placeholder="Any additional comments..."></textarea><br><br>
+        
+        <button type="submit" style="padding:10px 20px; background:blue; color:white; border:none; cursor:pointer;">
+            Submit Form 2
+        </button>
+    </form>
+</body>
+</html>
