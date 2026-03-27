@@ -308,12 +308,30 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.3,
       "position": [
-        1232,
-        1072
+        1424,
+        1088
       ],
       "id": "30adb0b3-ae26-4ef1-9992-f18ae1cc8248",
       "name": "updatetask (metricas dashboard)",
       "disabled": true
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "https://api.lobees.com/api/project/updatetask/{{ $('POST save-task').item.json.taskid }}?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im1hbnVlbG1mMTUxMkBnbWFpbC5jb20iLCJ1c2VyaWQiOiI2OWI3ZTc3ZTIzNDNlYjhiNjg0Yjg3YWQiLCJlY29zeXN0ZW1pZCI6IjY0YjRlOTczNDAyZTk4M2RjYzRjYjBjNSIsImVjb3N5c3RlbXNsdWciOiJMT0JFRVMiLCJyb2xlc2x1ZyI6IlVTRVIiLCJpYXQiOjE3NzM2NjAwNzJ9.9XOdIW_a6L_bIMnxh0f1N04RnoPfcXsmQrM61zapOxM",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"status\": 3,\n  \"submitstatus\": 3\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1216,
+        1040
+      ],
+      "id": "028f9e85-cbec-4bd5-b9a1-1aea9539fc7e",
+      "name": "updatetask (status)"
     }
   ],
   "pinData": {},
@@ -496,7 +514,13 @@
     },
     "addtasklog respuestaalpadre3": {
       "main": [
-        []
+        [
+          {
+            "node": "updatetask (status)",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     },
     "updatetask (metricas dashboard)": {
@@ -513,7 +537,7 @@
     "availableInMCP": false,
     "timezone": "Europe/Madrid"
   },
-  "versionId": "f9dd51a4-00c1-4c4e-97a7-c01d3669e8c8",
+  "versionId": "8fcc6142-9137-4216-9ad8-e954e65b5136",
   "meta": {
     "instanceId": "352b635f0d6542c92da0ed143a2ae39acf829f0a0ebb9cc952e6158e4813a99f"
   },
